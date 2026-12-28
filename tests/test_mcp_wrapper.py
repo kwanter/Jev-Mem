@@ -12,9 +12,6 @@ from contextlib import asynccontextmanager
 
 import pytest
 
-from mcp import ClientSession, StdioServerParameters
-from mcp.client.stdio import stdio_client
-
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY = ROOT / "jev_mem_mcp.py"
 IDLE = 2
@@ -22,6 +19,10 @@ IDLE = 2
 
 @asynccontextmanager
 async def client(env):
+    # mcp is optional; the test below skips without it.
+    from mcp import ClientSession, StdioServerParameters
+    from mcp.client.stdio import stdio_client
+
     params = StdioServerParameters(command=sys.executable, args=[str(ENTRY)], env=env)
     async with stdio_client(params) as streams, ClientSession(*streams) as session:
         await session.initialize()
@@ -88,9 +89,8 @@ assert not heavy, heavy
 
 
 def test_shared_worker_lifecycle(tmp_path):
-    """Skipped unless the local wrapper exists; it is not part of the public export."""
-    if not ENTRY.exists():
-        pytest.skip("local MCP wrapper not present")
+    """Runs the repository's MCP wrapper end to end."""
+    pytest.importorskip("mcp")
     # pytest tmp_path lives under /var/folders; keep the socket path under the
     # macOS sun_path limit like the wrapper's own fallback does.
     with tempfile.TemporaryDirectory(dir="/tmp") as directory:

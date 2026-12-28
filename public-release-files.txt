@@ -41,6 +41,7 @@ jev_mem/datasets/longmemeval.py
 jev_mem/demo.py
 jev_mem/system.py
 jev_mem_demo.py
+jev_mem_mcp.py
 load_dataset.py
 load_longmemeval.py
 main.py

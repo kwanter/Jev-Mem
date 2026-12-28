@@ -13,7 +13,7 @@ config/              Checked-in experiment profiles
 examples/            Original synthetic inputs
 data/                Downloaded datasets (ignored by Git)
 tests/               Offline regression and compatibility tests
-  test_mcp_wrapper.py  Optional local MCP wrapper lifecycle (skipped without it)
+  test_mcp_wrapper.py  MCP wrapper lifecycle (skips without the optional mcp package)
 scripts/             Release tools and retrieval diagnostics
 docs/                Developer guides and figures
 ```
