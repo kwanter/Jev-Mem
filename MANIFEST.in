@@ -85,6 +85,7 @@ include tests/test_backend_cache.py
 include tests/test_jev_mem.py
 include tests/test_laya_backend.py
 include tests/test_longmemeval_jev.py
+include tests/test_mcp_wrapper.py
 include tests/test_metric_resources.py
 include tests/test_naming.py
 include tests/test_native_runtime.py

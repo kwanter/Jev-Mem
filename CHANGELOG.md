@@ -2,6 +2,10 @@
 
 ## 0.1.0 — Unreleased
 
+- Add an optional local MCP stdio wrapper for coding agents that share one
+  lazy-loaded worker across clients, start it on first use, and exit after a
+  configurable idle period. The wrapper is not part of the public export; its
+  offline lifecycle test is skipped when the wrapper is absent.
 - Add optional local Laya and Laya-MLX decision backends, shared typed validation,
   bounded batching, serialized inference, and deadline-aware retrieval queues.
 - Keep Jev as the default, isolate backend caches, and reject explicit reuse of
